@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>MEOW BEAT</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main id="game-container">
+        <canvas id="gameCanvas"></canvas>
+
+        
+<div id="menu" class="overlay">
+    <div class="menu-box">
+
+        <div class="menu-stars">
+            <span>✦</span>
+            <span>★</span>
+            <span>✧</span>
+            <span>✦</span>
+        </div>
+
+        <div class="game-label">✦ A PIXEL CAT ADVENTURE ✦</div>
+
+        <h1>MEOW<br><span>BEAT!</span></h1>
+
+        <div class="cat-stage">
+            <div class="cat-glow"></div>
+
+            <!-- Maskot Oyen pixel art -->
+            <svg class="oyen-art" viewBox="0 0 128 128"
+                 xmlns="http://www.w3.org/2000/svg"
+                 shape-rendering="crispEdges"
+                 aria-label="Oyen, kucing oren pixel art">
+
+                <!-- Bayangan -->
+                <rect x="24" y="112" width="80" height="8" fill="#21152f"/>
+
+                <!-- Ekor -->
+                <g class="oyen-tail">
+                <rect x="96" y="72" width="8" height="24" fill="#bd592b"/>
+                <rect x="104" y="64" width="8" height="16" fill="#bd592b"/>
+                <rect x="96" y="56" width="16" height="8" fill="#f6a044"/>
+                <rect x="88" y="56" width="8" height="8" fill="#f6a044"/>
+                </g>
+
+                <!-- Telinga -->
+                <rect x="24" y="16" width="24" height="32" fill="#e98132"/>
+                <rect x="80" y="16" width="24" height="32" fill="#e98132"/>
+                <rect x="32" y="24" width="8" height="16" fill="#ffb2a0"/>
+                <rect x="88" y="24" width="8" height="16" fill="#ffb2a0"/>
+
+                <!-- Kepala -->
+                <rect x="24" y="32" width="80" height="56" fill="#f6a044"/>
+                <rect x="32" y="24" width="64" height="8" fill="#f6a044"/>
+                <rect x="32" y="80" width="64" height="8" fill="#f6a044"/>
+
+                <!-- Corak kepala -->
+                <rect x="48" y="32" width="8" height="16" fill="#bd592b"/>
+                <rect x="72" y="32" width="8" height="16" fill="#bd592b"/>
+
+                <!-- Pipi -->
+                <rect x="32" y="64" width="24" height="16" fill="#ffd18b"/>
+                <rect x="72" y="64" width="24" height="16" fill="#ffd18b"/>
+
+                <!-- Mata -->
+                <!-- Mata Oyen -->
+                <g class="oyen-eyes">
+                <rect x="40" y="52" width="8" height="12" fill="#30213a"/>
+                <rect x="80" y="52" width="8" height="12" fill="#30213a"/>
+                <rect x="40" y="52" width="4" height="4" fill="#ffffff"/>
+                <rect x="80" y="52" width="4" height="4" fill="#ffffff"/>
+                </g>
+
+                <!-- Hidung dan mulut -->
+                <rect x="60" y="68" width="8" height="6" fill="#a94e51"/>
+                <rect x="56" y="76" width="16" height="4" fill="#65313b"/>
+
+                <!-- Badan -->
+                <rect x="32" y="88" width="64" height="24" fill="#f6a044"/>
+                <rect x="40" y="96" width="48" height="16" fill="#ffd18b"/>
+
+                <!-- Kaki -->
+                <rect x="32" y="104" width="24" height="12" fill="#e98132"/>
+                <rect x="72" y="104" width="24" height="12" fill="#e98132"/>
+                <rect x="24" y="112" width="32" height="8" fill="#ffd18b"/>
+                <rect x="72" y="112" width="32" height="8" fill="#ffd18b"/>
+            </svg>
+
+            <div class="fish-decoration fish-one">🐟</div>
+            <div class="fish-decoration fish-two">🐟</div>
+        </div>
+
+        <div class="cat-name">OYEN THE HUNGRY CAT</div>
+
+        <p class="menu-description">
+            Oyen lagi lapar! Lompat, hindari duri,
+            dan kumpulkan ikan sebanyak mungkin!
+        </p>
+
+        <div class="menu-controls">
+            <span>SPACE</span>
+            <span>OR</span>
+            <span>TAP TO JUMP</span>
+        </div>
+
+        <button id="startButton">▶ PLAY GAME</button>
+
+        <button id="resetRecordButton" class="reset-menu-button">
+            ↻ RESET RECORD
+        </button>
+
+        <small>MADE WITH ♥ BY imahiradwita</small>
+    </div>
+</div>
+
+
+<button id="musicToggleButton" class="music-toggle">
+    ♫ MUSIC: ON
+</button>
+
+
+
+        <div id="game-ui" class="hidden">
+            <div class="score">SCORE: <span id="score">0</span></div>
+            <div class="fish">🐟 <span id="fish">0</span></div>
+        </div>
+    </main>
+
+
+    <script src="game.js"></script>
+</body>
+</html>
