@@ -1,0 +1,743 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #17142d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+#game-container {
+    position: relative;
+    width: min(100vw, 56.25vh);
+    height: min(100vh, 177.78vw);
+    max-width: 540px;
+    max-height: 960px;
+    overflow: hidden;
+    background: #29204e;
+    border: 4px solid #f7c66a;
+    border-radius: 15px;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #17142dcc;
+    text-align: center;
+    padding: 20px;
+}
+
+.menu-box {
+    background: #382956;
+    border: 3px solid #f7c66a;
+    border-radius: 20px;
+    padding: 25px;
+    width: 100%;
+    color: white;
+}
+
+h1 {
+    color: #ffbd58;
+    font-size: 52px;
+    line-height: 0.95;
+    text-shadow: 4px 4px #9a4b48;
+}
+
+.cat-icon {
+    font-size: 75px;
+    margin: 15px;
+}
+
+p {
+    margin: 15px 0;
+}
+
+button {
+    background: #ff9d42;
+    color: #321d3b;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+small {
+    display: block;
+    margin-top: 15px;
+    color: #ffd9a0;
+}
+
+#game-ui {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    right: 15px;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-height: 500px) {
+    #game-container {
+        border-radius: 0;
+    }
+}
+
+
+/* GAME OVER SCREEN */
+.gameover-box {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 25px 20px;
+    animation: gameOverAppear 0.5s ease-out;
+}
+
+/* Judul */
+.gameover-title {
+    color: #ff7895;
+    font-size: 30px;
+    font-weight: 900;
+    margin-bottom: 8px;
+    text-shadow: 2px 3px #39233e;
+}
+
+/* NEW RECORD */
+.new-record {
+    color: #ffd447;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 12px 0;
+    animation: recordPulse 0.7s infinite alternate;
+}
+
+/* Oyen selebrasi */
+.victory-cat {
+    font-size: 75px;
+    margin: 12px 0;
+    animation: catVictory 0.65s infinite alternate ease-in-out;
+}
+
+/* Skor */
+.result-score {
+    color: white;
+    font-size: 16px;
+    margin: 12px 0;
+}
+
+.result-score strong {
+    display: block;
+    color: #ffd447;
+    font-size: 38px;
+}
+
+/* Informasi rekor */
+.record-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 18px 0;
+}
+
+.record-info div {
+    background: #49335f;
+    padding: 12px 5px;
+    border-radius: 10px;
+    color: white;
+}
+
+.record-info div:last-child {
+    grid-column: 1 / -1;
+}
+
+.record-info span {
+    display: block;
+    font-size: 11px;
+    margin-bottom: 6px;
+}
+
+.record-info strong {
+    font-size: 22px;
+    color: #ffd447;
+}
+
+/* Tombol */
+#restartButton {
+    width: 100%;
+    margin-top: 10px;
+}
+
+#resetGameRecord {
+    width: 100%;
+    margin-top: 8px;
+    background: #59416e;
+    color: white;
+}
+
+/* Confetti */
+.confetti {
+    position: absolute;
+    top: -15px;
+    width: 7px;
+    height: 12px;
+    background: #ffd447;
+    animation: confettiFall 2.5s linear infinite;
+    pointer-events: none;
+}
+
+.confetti:nth-child(3n) {
+    background: #ff7895;
+}
+
+.confetti:nth-child(3n + 1) {
+    background: #72e6ff;
+}
+
+/* Animasi */
+@keyframes gameOverAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes catVictory {
+    from {
+        transform: translateY(0) rotate(-8deg);
+    }
+    to {
+        transform: translateY(-13px) rotate(8deg);
+    }
+}
+
+@keyframes recordPulse {
+    from {
+        transform: scale(1);
+        text-shadow: 0 0 3px #ffd447;
+    }
+    to {
+        transform: scale(1.12);
+        text-shadow: 0 0 15px #ff9f43;
+    }
+}
+
+@keyframes confettiFall {
+    from {
+        transform: translateY(-20px) rotate(0deg);
+    }
+    to {
+        transform: translateY(500px) rotate(360deg);
+    }
+}
+
+
+/* =================================
+   MEOW BEAT - NEW ARCADE MAIN MENU
+================================= */
+
+#menu {
+    background:
+        radial-gradient(ellipse at 50% 35%, #49366f 0%, transparent 65%),
+        linear-gradient(180deg, #17142d 0%, #292044 55%, #17142d 100%);
+    overflow-y: auto;
+}
+
+.menu-box {
+    position: relative;
+    width: 100%;
+    max-width: 420px;
+    padding: 25px 22px 20px;
+    overflow: hidden;
+    border: 3px solid #ffd36a;
+    border-radius: 18px;
+    background:
+        linear-gradient(145deg, #493365, #2c2047);
+    box-shadow:
+        0 0 0 5px #241a39,
+        0 0 25px #ffbd5850,
+        0 12px 0 #17132a;
+    animation: menuAppear 0.7s ease-out;
+}
+
+/* Bintang dekorasi */
+.menu-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    color: #ffe18a;
+}
+
+.menu-stars span {
+    position: absolute;
+    animation: starTwinkle 1.5s infinite alternate;
+}
+
+.menu-stars span:nth-child(1) {
+    top: 18%;
+    left: 8%;
+    font-size: 20px;
+}
+
+.menu-stars span:nth-child(2) {
+    top: 28%;
+    right: 9%;
+    font-size: 17px;
+    animation-delay: .5s;
+}
+
+.menu-stars span:nth-child(3) {
+    top: 53%;
+    left: 7%;
+    font-size: 15px;
+    animation-delay: .8s;
+}
+
+.menu-stars span:nth-child(4) {
+    top: 48%;
+    right: 7%;
+    font-size: 22px;
+    animation-delay: .3s;
+}
+
+/* Label */
+.game-label {
+    position: relative;
+    color: #aeeaff;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+/* Logo */
+.menu-box h1 {
+    color: #fff0b1;
+    font-size: clamp(48px, 12vw, 64px);
+    line-height: .85;
+    letter-spacing: 3px;
+    font-weight: 1000;
+    text-shadow:
+        4px 4px 0 #bd642f,
+        7px 7px 0 #21152f;
+    margin-bottom: 10px;
+}
+
+.menu-box h1 span {
+    color: #ff9d55;
+}
+
+/* Area maskot */
+.cat-stage {
+    position: relative;
+    height: 175px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 5px 0;
+}
+
+.cat-glow {
+    position: absolute;
+    width: 145px;
+    height: 145px;
+    background: #ffbd58;
+    opacity: .12;
+    border-radius: 50%;
+    filter: blur(12px);
+}
+
+.oyen-art {
+    position: relative;
+    z-index: 2;
+    width: 150px;
+    height: 150px;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 8px 0 #20172f);
+    animation: oyenFloat 1.5s ease-in-out infinite alternate;
+}
+
+.fish-decoration {
+    position: absolute;
+    font-size: 25px;
+    z-index: 3;
+    animation: fishFloat 2s ease-in-out infinite alternate;
+}
+
+.fish-one {
+    right: 13%;
+    top: 35px;
+    transform: rotate(-15deg);
+}
+
+.fish-two {
+    left: 12%;
+    bottom: 30px;
+    transform: rotate(15deg);
+    animation-delay: .6s;
+}
+
+/* Nama Oyen */
+.cat-name {
+    color: #ffd36a;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-top: 3px;
+}
+
+.menu-description {
+    color: #e6d8f5;
+    font-size: 13px;
+    line-height: 1.7;
+    margin: 12px 0;
+}
+
+/* Petunjuk kontrol */
+.menu-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin: 15px 0;
+    color: #bca9d5;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.menu-controls span:not(:nth-child(2)) {
+    background: #241b38;
+    color: #ffe18a;
+    padding: 7px 9px;
+    border: 1px solid #72588f;
+    border-radius: 5px;
+}
+
+/* Tombol PLAY */
+#startButton {
+    width: 90%;
+    background: linear-gradient(180deg, #ffcf65, #ff923f);
+    color: #422443;
+    border: 3px solid #ffe6a0;
+    border-radius: 9px;
+    padding: 15px;
+    font-size: 20px;
+    font-weight: 1000;
+    letter-spacing: 2px;
+    box-shadow: 0 6px 0 #a95035;
+    transition: .12s;
+}
+
+#startButton:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+#startButton:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #a95035;
+}
+
+/* Tombol reset */
+#resetRecordButton {
+    display: block;
+    width: 65%;
+    margin: 16px auto 0;
+    padding: 9px;
+    background: #49365f;
+    color: #d6c5e9;
+    border: 1px solid #79628f;
+    border-radius: 7px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+/* Footer */
+.menu-box small {
+    color: #a996bd;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-top: 15px;
+}
+
+/* Animasi */
+@keyframes menuAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.94);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes oyenFloat {
+    from {
+        transform: translateY(3px);
+    }
+    to {
+        transform: translateY(-9px);
+    }
+}
+
+@keyframes fishFloat {
+    from {
+        translate: 0 4px;
+    }
+    to {
+        translate: 0 -8px;
+    }
+}
+
+@keyframes starTwinkle {
+    from {
+        opacity: .3;
+        transform: scale(.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+/* Layar kecil */
+@media (max-height: 650px) {
+    .menu-box {
+        padding: 15px 18px;
+    }
+
+    .cat-stage {
+        height: 125px;
+    }
+
+    .oyen-art {
+        width: 115px;
+        height: 115px;
+    }
+
+    .menu-box h1 {
+        font-size: 44px;
+    }
+
+    .menu-description {
+        margin: 7px 0;
+    }
+
+    .menu-controls {
+        margin: 9px 0;
+    }
+}
+
+
+/* ==========================
+   OYEN IDLE ANIMATION
+========================== */
+
+/* Mata berkedip */
+.oyen-eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: oyenBlink 4s infinite;
+}
+
+/* Ekor bergoyang */
+.oyen-tail {
+    transform-box: view-box;
+    transform-origin: 96px 88px;
+    animation: oyenTail 1.2s ease-in-out infinite alternate;
+}
+
+/* Kedipan mata */
+@keyframes oyenBlink {
+    0%, 42%, 46%, 100% {
+        transform: scaleY(1);
+    }
+
+    44% {
+        transform: scaleY(0.08);
+    }
+}
+
+/* Gerakan ekor */
+@keyframes oyenTail {
+    from {
+        transform: rotate(-12deg);
+    }
+
+    to {
+        transform: rotate(15deg);
+    }
+}
+
+/* Gerakan badan sedikit lebih hidup */
+.oyen-art {
+    animation: oyenFloat 1.5s ease-in-out infinite alternate;
+}
+
+
+/* TRANSISI MENU MEOW BEAT */
+
+#menu.menu-exit {
+    animation: menuExit .65s ease forwards;
+    pointer-events: none;
+}
+
+@keyframes menuExit {
+    0% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.12);
+    }
+}
+
+/* Tulisan READY */
+#readyText {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    pointer-events: none;
+    color: #ffe18a;
+    font-size: 32px;
+    font-weight: 1000;
+    text-align: center;
+    text-shadow: 4px 4px #9a4b48;
+    animation: readyPop .8s ease both;
+}
+
+@keyframes readyPop {
+    0% {
+        opacity: 0;
+        transform: scale(.5);
+    }
+    35% {
+        opacity: 1;
+        transform: scale(1.15);
+    }
+    75% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.3);
+    }
+}
+
+
+
+/* =========================
+   MEOW BEAT COUNTDOWN
+========================= */
+
+#countdownOverlay {
+    position: absolute;
+    inset: 0;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    background: rgba(23, 20, 45, 0.25);
+}
+
+.countdown-number {
+    color: #ffe18a;
+    font-size: 100px;
+    font-weight: 1000;
+    text-shadow:
+        5px 5px 0 #bd642f,
+        9px 9px 0 #21152f;
+    animation: countdownPop .65s ease-out forwards;
+}
+
+.countdown-number.go {
+    color: #8dffb0;
+    font-size: 85px;
+    text-shadow:
+        5px 5px 0 #328b65,
+        9px 9px 0 #21152f;
+}
+
+@keyframes countdownPop {
+    0% {
+        opacity: 0;
+        transform: scale(2.5);
+    }
+
+    35% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    75% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(.5);
+    }
+}
+
+
+.music-toggle {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 100;
+
+    padding: 9px 13px;
+
+    background: #59416e;
+    color: #ffd447;
+
+    border: 2px solid #ffd447;
+    border-radius: 10px;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.music-toggle:active {
+    transform: scale(0.95);
+}
