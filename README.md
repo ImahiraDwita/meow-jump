@@ -1,2 +1,2 @@
 # meow-jump
-Kucing oyen nyari makan (18 bit)
+Game dengan tipe Endless Jump dengan karakter Kucing oyen yang bertujuan untuk mencari makan bernuansa negara Indonesia (18 bit)
